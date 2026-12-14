@@ -7,7 +7,6 @@ site_author: Adam Twardoch
 repo_url: https://github.com/twardoch/uubed
 docs_dir: md
 site_dir: ../docs
-
 theme:
   name: material
   palette:
@@ -30,7 +29,6 @@ theme:
     - navigation.top
     - content.code.copy
     - toc.follow
-
 markdown_extensions:
   - admonition
   - tables
@@ -38,7 +36,6 @@ markdown_extensions:
       permalink: true
   - pymdownx.highlight
   - pymdownx.superfences
-
 nav:
   - Home: index.md
   - Rust crate API: rust-api.md

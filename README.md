@@ -1,16 +1,17 @@
 ---
 this_file: README.md
 ---
+
 # Uubed Rust workspace
 
 One native implementation for compact byte encoding and translation-memory search.
 
-| Crate | Responsibility |
-| --- | --- |
-| `uubed-core` | Existing tested byte encoders, optional SIMD and C API; no Python dependency. |
-| `uubed-tm` | SQLite source/pair storage, exact matches and signed int8 cosine search. |
-| `uubed-embed` | Internal FastEmbed 6.0.3 CPU inference over pinned ONNX snapshots. |
-| `uubed-python` | PyO3 bindings, published as the `uubed-rs` Python distribution. |
+| Crate          | Responsibility                                                                |
+| -------------- | ----------------------------------------------------------------------------- |
+| `uubed-core`   | Existing tested byte encoders, optional SIMD and C API; no Python dependency. |
+| `uubed-tm`     | SQLite source/pair storage, exact matches and signed int8 cosine search.      |
+| `uubed-embed`  | Internal FastEmbed 6.0.3 CPU inference over pinned ONNX snapshots.            |
+| `uubed-python` | PyO3 bindings, published as the `uubed-rs` Python distribution.               |
 
 The extension is imported as `uubed_native`. Its `NativeEmbedder` owns a resident
 FastEmbed session and releases the GIL during inference. The companion `uubed`

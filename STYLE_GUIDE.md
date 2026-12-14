@@ -1,4 +1,5 @@
 <!-- this_file: STYLE_GUIDE.md -->
+
 # uubed-rs style guide
 
 Conventions for contributing to the Rust core. Keep changes surgical and match
@@ -55,11 +56,11 @@ CI enforces all three. Run `cargo fmt --all` to fix formatting; do not hand-form
 
 ## Features
 
-| Feature | Use |
-|---|---|
+| Feature  | Use                                         |
+| -------- | ------------------------------------------- |
 | `python` | PyO3 bindings — required to build the wheel |
-| `simd` | SIMD fast paths |
-| `capi` | C ABI |
+| `simd`   | SIMD fast paths                             |
+| `capi`   | C ABI                                       |
 
 Build wheels with `--features python,simd`.
 

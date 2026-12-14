@@ -1,6 +1,14 @@
 # this_file: crates/uubed-python/Cargo.toml
 [package]
-include = ["src/**/*.rs", "tests/**/*.rs", "benches/**/*.rs", "examples/**/*.rs", "Cargo.toml", "LICENSE", "README.md"]
+include = [
+  "src/**/*.rs",
+  "tests/**/*.rs",
+  "benches/**/*.rs",
+  "examples/**/*.rs",
+  "Cargo.toml",
+  "LICENSE",
+  "README.md",
+]
 name = "uubed-python"
 publish = false
 version.workspace = true

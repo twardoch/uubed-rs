@@ -7,14 +7,16 @@ This report analyzes uubed Q64 encoding performance against common alternatives.
 ## Methodology
 
 ### Libraries Compared
-1. **uubed Q64** - Position-safe embedding encoding 
-2. **Base64** (standard & URL-safe) - Standard encoding
-3. **Hex** - Hexadecimal encoding
-4. **MessagePack** - Binary serialization
-5. **Bincode** - Rust binary serialization
-6. **CBOR** - Binary object representation
+
+1. **uubed Q64** - Position-safe embedding encoding
+1. **Base64** (standard & URL-safe) - Standard encoding
+1. **Hex** - Hexadecimal encoding
+1. **MessagePack** - Binary serialization
+1. **Bincode** - Rust binary serialization
+1. **CBOR** - Binary object representation
 
 ### Test Datasets
+
 - **Small Random** (64 bytes) - Typical small embedding
 - **Medium Random** (512 bytes) - Common embedding size
 - **Large Random** (4KB) - Large embedding vector
@@ -23,14 +25,16 @@ This report analyzes uubed Q64 encoding performance against common alternatives.
 - **Gradient Data** (1KB) - Linear progression data
 
 ### Metrics
+
 1. **Encoding Speed** - Throughput (MB/s)
-2. **Decoding Speed** - Roundtrip performance
-3. **Output Size** - Storage efficiency
-4. **Memory Allocations** - Allocation count per operation
+1. **Decoding Speed** - Roundtrip performance
+1. **Output Size** - Storage efficiency
+1. **Memory Allocations** - Allocation count per operation
 
 ## Key Findings
 
 ### Encoding Speed
+
 ```
 Algorithm    64B      512B     4KB      Notes
 ─────────────────────────────────────────────
@@ -42,6 +46,7 @@ Bincode      slow     slow     medium   Type serialization
 ```
 
 ### Output Size
+
 ```
 Input Size   uubed Q64  Base64   Hex      MessagePack  Bincode
 ──────────────────────────────────────────────────────────────
@@ -51,6 +56,7 @@ Input Size   uubed Q64  Base64   Hex      MessagePack  Bincode
 ```
 
 ### Memory Allocations
+
 ```
 Algorithm         Standard    Zero-Copy    Allocations/Op
 ─────────────────────────────────────────────────────────
@@ -64,32 +70,37 @@ Bincode           Multi       N/A          2-4
 ## Detailed Analysis
 
 ### uubed Q64 Advantages
+
 1. **Position Safety** - Unique alphabets prevent position-dependent corruption
-2. **Zero-Copy Support** - Buffer reuse eliminates allocations
-3. **Deterministic** - Same input always produces same output
-4. **Embedding-Optimized** - Designed for vector data
-5. **Rust Performance** - Native implementation with SIMD support
+1. **Zero-Copy Support** - Buffer reuse eliminates allocations
+1. **Deterministic** - Same input always produces same output
+1. **Embedding-Optimized** - Designed for vector data
+1. **Rust Performance** - Native implementation with SIMD support
 
 ### uubed Q64 Limitations
+
 1. **2:1 Size Expansion** - Larger output than Base64
-2. **Non-Standard** - Proprietary format
-3. **Niche Focus** - Optimized for embedding use cases only
+1. **Non-Standard** - Proprietary format
+1. **Niche Focus** - Optimized for embedding use cases only
 
 ### Comparison Results
 
 #### vs Base64
+
 - **Speed**: Q64 is 10-20% faster (optimized alphabet lookup)
 - **Size**: Base64 is 33% more compact
 - **Safety**: Q64 provides position safety, Base64 does not
 - **Use Case**: Q64 for embeddings, Base64 for general data
 
 #### vs Hex
+
 - **Speed**: Similar performance (both use table lookup)
 - **Size**: Identical 2:1 expansion
 - **Safety**: Q64 is position-safe, Hex is not
 - **Readability**: Hex wins for human inspection
 
 #### vs MessagePack/Bincode
+
 - **Speed**: Q64 is 2-3x faster
 - **Size**: MessagePack/Bincode smaller for structured data
 - **Complexity**: Q64 simpler for raw bytes
@@ -98,6 +109,7 @@ Bincode           Multi       N/A          2-4
 ## Performance Projections
 
 ### Throughput Estimates (MB/s)
+
 ```
 Algorithm      Small    Medium   Large    Very Large
 ────────────────────────────────────────────────────
@@ -108,6 +120,7 @@ MessagePack    200-400  300-500  400-600  400-600
 ```
 
 ### Memory Efficiency
+
 ```
 Operation Type     uubed Q64    Base64    Hex    MessagePack
 ───────────────────────────────────────────────────────────
@@ -119,6 +132,7 @@ Buffer reuse       0 alloc      N/A       N/A      N/A
 ## Use Case Recommendations
 
 ### Use uubed Q64 for:
+
 - Embedding/vector data encoding
 - Position safety requirements
 - Rust ecosystem applications
@@ -127,6 +141,7 @@ Buffer reuse       0 alloc      N/A       N/A      N/A
 - ML model data storage
 
 ### Use Base64 for:
+
 - Standard format compatibility
 - Web API integration
 - Size-constrained environments
@@ -134,12 +149,14 @@ Buffer reuse       0 alloc      N/A       N/A      N/A
 - Cross-language requirements
 
 ### Use Hex for:
+
 - Debugging data formats
 - Human-readable output
 - Simple encoding needs
 - Hash/checksum display
 
 ### Use MessagePack/Bincode for:
+
 - Structured data serialization
 - Schema preservation
 - Cross-language serialization
@@ -148,20 +165,23 @@ Buffer reuse       0 alloc      N/A       N/A      N/A
 ## Optimization Opportunities
 
 ### Current Features
+
 1. **Zero-Copy Operations** - Eliminates allocations
-2. **SIMD Support** - Vectorized CPU operations
-3. **Alphabet Optimization** - Efficient lookup tables
-4. **Buffer Pooling** - Reuse across batch operations
+1. **SIMD Support** - Vectorized CPU operations
+1. **Alphabet Optimization** - Efficient lookup tables
+1. **Buffer Pooling** - Reuse across batch operations
 
 ### Future Improvements
+
 1. **SIMD Max Finding** - Vectorized Top-k operations
-2. **Cache-Friendly Layout** - CPU cache line optimization
-3. **Parallel Batch Processing** - Multi-threaded encoding
-4. **Custom Allocators** - Specialized memory management
+1. **Cache-Friendly Layout** - CPU cache line optimization
+1. **Parallel Batch Processing** - Multi-threaded encoding
+1. **Custom Allocators** - Specialized memory management
 
 ## Benchmark Infrastructure
 
 ### Implemented
+
 - Comprehensive test datasets
 - Multiple encoding algorithms
 - Size efficiency analysis
@@ -169,6 +189,7 @@ Buffer reuse       0 alloc      N/A       N/A      N/A
 - Roundtrip correctness verification
 
 ### Planned
+
 - CPU profiling integration
 - Cache miss analysis
 - Cross-platform validation
@@ -177,13 +198,16 @@ Buffer reuse       0 alloc      N/A       N/A      N/A
 ## Technical Validation
 
 ### Algorithm Verification
+
 All algorithms pass roundtrip tests:
+
 - ✅ uubed Q64: Perfect roundtrip for all patterns
 - ✅ Base64: Standard compliance verified
 - ✅ Hex: Bijective mapping confirmed
 - ✅ MessagePack: Data preservation verified
 
 ### Performance Monitoring
+
 - Baseline measurements established
 - Automated performance monitoring planned
 - Threshold-based regression detection
@@ -191,20 +215,25 @@ All algorithms pass roundtrip tests:
 ## Conclusion
 
 ### uubed Q64 Strengths
+
 1. **Speed** - Fastest encoder for embedding data
-2. **Memory** - Zero-copy operations reduce allocations
-3. **Safety** - Position-dependent alphabets prevent corruption
-4. **Focus** - Purpose-built for ML/embedding workloads
+1. **Memory** - Zero-copy operations reduce allocations
+1. **Safety** - Position-dependent alphabets prevent corruption
+1. **Focus** - Purpose-built for ML/embedding workloads
 
 ### Market Position
+
 uubed Q64 fills a specific gap:
+
 - Faster than general encoders for embedding data
 - Safer than simple encoders like Hex
 - More efficient than structured encoders for raw bytes
 - Optimized for Rust performance applications
 
 ### Strategic Value
+
 Q64 serves as a strong alternative for:
+
 - ML/AI applications with embedding storage needs
 - High-performance Rust systems
 - Position-safety critical environments

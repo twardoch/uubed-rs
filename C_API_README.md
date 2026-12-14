@@ -7,7 +7,7 @@ This document explains how to use the uubed encoding library from C and C++ appl
 The uubed-rs C API provides access to high-performance encoding algorithms for embeddings and vector data:
 
 - **Q64**: Position-safe encoding with 2:1 expansion ratio
-- **SimHash**: Locality-sensitive hashing for similarity preservation  
+- **SimHash**: Locality-sensitive hashing for similarity preservation
 - **Top-K**: Compressed encoding of sparse embeddings
 - **Z-order**: Morton encoding for spatial locality
 
@@ -209,21 +209,25 @@ const char* error_b = uubed_get_last_error_message();
 ## Algorithm Selection Guide
 
 ### Q64
+
 - General-purpose encoding with position safety
 - Output size: 2x input size
 - Uses position-dependent alphabets to prevent corruption
 
 ### SimHash
+
 - Similarity-preserving hashes
 - Parameter: `planes` (64-256 recommended)
 - Fixed output size based on plane count
 
 ### Top-K
+
 - Sparse embeddings
 - Parameter: `k` (number of largest values to keep)
 - Use `_optimized` version for k > 16
 
 ### Z-order
+
 - Spatial/coordinate data
 - Preserves spatial locality
 - Best for multi-dimensional coordinate-like data
@@ -265,20 +269,20 @@ This C API enables bindings for:
 ### Compilation Issues
 
 1. Library not found: Check `LD_LIBRARY_PATH` or use `pkg-config`
-2. Header not found: Verify `-I./include` path
-3. Linking errors: Confirm library was built with `make build`
+1. Header not found: Verify `-I./include` path
+1. Linking errors: Confirm library was built with `make build`
 
 ### Runtime Issues
 
 1. Segmentation faults: Validate output pointers
-2. Memory leaks: Call all `uubed_free_*` functions
-3. Threading issues: Each thread has separate error state
+1. Memory leaks: Call all `uubed_free_*` functions
+1. Threading issues: Each thread has separate error state
 
 ### Performance Issues
 
 1. Use zero-copy functions for repeated operations
-2. Pre-allocate buffers instead of malloc/free cycles
-3. Check SIMD support with `uubed_has_simd_support()`
+1. Pre-allocate buffers instead of malloc/free cycles
+1. Check SIMD support with `uubed_has_simd_support()`
 
 ## License
 
@@ -287,7 +291,8 @@ Follows the main uubed-rs project license.
 ## Contributing
 
 See main README. C API code locations:
+
 - `rust/src/capi.rs` - Implementation
-- `include/uubed.h` - Header file  
+- `include/uubed.h` - Header file
 - `examples/c_api_demo.c` - Examples
 - `Makefile` - Build configuration

@@ -7,14 +7,17 @@ GitHub App permissions require you to add workflow files manually. Here's what t
 Add these two files to your repository:
 
 ### `.github/workflows/ci.yml`
+
 Runs continuous integration tests.
 
 ### `.github/workflows/release.yml`
+
 Handles automated releases when pushing git tags.
 
 ## 2. Workflow File Contents
 
 ### Create `.github/workflows/ci.yml`:
+
 ```yaml
 name: CI
 
@@ -222,7 +225,8 @@ jobs:
 ```
 
 ### Create `.github/workflows/release.yml`:
-```yaml
+
+````yaml
 name: Release
 
 on:
@@ -546,25 +550,25 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       shell: bash
-```
+````
 
 ## 3. Optional: Configure PyPI Token
 
 For automatic PyPI publishing, add a `PYPI_TOKEN` secret:
 
 1. Go to repository settings
-2. Click "Secrets and variables" → "Actions"
-3. Click "New repository secret"
-4. Name: `PYPI_TOKEN`
-5. Value: Your PyPI API token
+1. Click "Secrets and variables" → "Actions"
+1. Click "New repository secret"
+1. Name: `PYPI_TOKEN`
+1. Value: Your PyPI API token
 
 ## 4. Test the Setup
 
 After adding workflow files:
 
 1. Push them to your repository
-2. CI runs on pushes to main/develop
-3. Release workflow runs when pushing git tags
+1. CI runs on pushes to main/develop
+1. Release workflow runs when pushing git tags
 
 ## 5. Using the System
 

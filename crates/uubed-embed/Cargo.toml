@@ -12,5 +12,7 @@ description = "Pinned-model FastEmbed inference for Uubed"
 include = ["src/**/*.rs", "Cargo.toml", "LICENSE"]
 
 [dependencies]
-fastembed = { version = "=6.0.3", default-features = false, features = ["ort-download-binaries-rustls-tls"] }
+fastembed = { version = "=6.0.3", default-features = false, features = [
+  "ort-download-binaries-rustls-tls",
+] }
 thiserror = "2"

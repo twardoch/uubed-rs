@@ -1,6 +1,11 @@
 # this_file: Cargo.toml
 [workspace]
-members = ["crates/uubed-core", "crates/uubed-tm", "crates/uubed-python", "crates/uubed-embed"]
+members = [
+  "crates/uubed-core",
+  "crates/uubed-tm",
+  "crates/uubed-python",
+  "crates/uubed-embed",
+]
 default-members = ["crates/uubed-core", "crates/uubed-tm"]
 resolver = "2"
 
@@ -21,4 +26,4 @@ strip = true
 # Profile for development with some optimizations
 [profile.dev-opt]
 inherits = "dev"
-opt-level = 2         # Some optimization for bearable performance
+opt-level = 2    # Some optimization for bearable performance

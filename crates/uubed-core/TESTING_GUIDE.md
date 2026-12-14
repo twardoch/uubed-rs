@@ -11,11 +11,13 @@ This document outlines the testing approach for the uubed-rs Rust codebase.
 **Purpose**: Test individual functions and modules in isolation
 
 **Run with**:
+
 ```bash
 cargo test --lib
 ```
 
 **Coverage**:
+
 - Q64 encoding/decoding roundtrip tests
 - Top-k algorithm correctness
 - SimHash determinism and locality sensitivity
@@ -29,10 +31,12 @@ cargo test --lib
 **Purpose**: Test interactions between modules and end-to-end workflows
 
 **Files**:
+
 - `integration_test.rs` - Full pipeline testing
 - `thread_safety.rs` - Concurrent access testing (if PyO3 linking works)
 
 **Run with**:
+
 ```bash
 cargo test --tests
 ```
@@ -44,6 +48,7 @@ cargo test --tests
 **Purpose**: Test properties that should hold for any input using QuickCheck
 
 **Key Properties Tested**:
+
 - **Q64 Roundtrip**: `encode(decode(x)) == x` for all valid inputs
 - **Determinism**: Same input always produces same output
 - **Length Relationships**: Output length proportional to input
@@ -51,11 +56,13 @@ cargo test --tests
 - **Error Handling**: Functions handle invalid inputs gracefully
 
 **Run with**:
+
 ```bash
 cargo test property_
 ```
 
 **Example Properties**:
+
 ```rust
 #[quickcheck]
 fn prop_q64_roundtrip(data: Vec<u8>) -> bool {
@@ -78,6 +85,7 @@ fn prop_topk_optimized_matches_original(embedding: ValidEmbedding, k: ValidK) ->
 **Purpose**: Discover edge cases and ensure robustness with random inputs
 
 **Targets**:
+
 - `q64_roundtrip` - Tests Q64 encoding/decoding cycle
 - `q64_decode` - Tests Q64 decoding with arbitrary strings
 - `topk_fuzz` - Tests Top-k algorithms with arbitrary inputs
@@ -85,11 +93,13 @@ fn prop_topk_optimized_matches_original(embedding: ValidEmbedding, k: ValidK) ->
 - `zorder_fuzz` - Tests Z-order encoding robustness
 
 **Install cargo-fuzz**:
+
 ```bash
 cargo install cargo-fuzz
 ```
 
 **Run fuzzing**:
+
 ```bash
 cd fuzz
 cargo fuzz run q64_roundtrip
@@ -98,6 +108,7 @@ cargo fuzz run topk_fuzz
 ```
 
 **Benefits**:
+
 - Finds edge cases not covered by manual tests
 - Ensures no panics on malformed input
 - Validates consistency between implementations
@@ -109,11 +120,13 @@ cargo fuzz run topk_fuzz
 **Purpose**: Measure performance and detect regressions
 
 **Benchmark Suites**:
+
 - `topk_bench.rs` - Compare original vs optimized Top-k
 - `memory_bench.rs` - Memory usage profiling
 - `large_embedding_bench.rs` - Scale testing with large data
 
 **Run with**:
+
 ```bash
 cargo bench
 cargo bench --bench topk_bench
@@ -121,6 +134,7 @@ cargo bench --bench topk_bench
 
 **Memory Profiling**:
 Uses custom tracking allocator to measure peak memory usage:
+
 ```rust
 #[global_allocator]
 static ALLOCATOR: TrackingAllocator = TrackingAllocator::new();
@@ -133,11 +147,13 @@ static ALLOCATOR: TrackingAllocator = TrackingAllocator::new();
 **Purpose**: Verify SIMD implementations match scalar results
 
 **Features**:
+
 - Runtime CPU capability detection
 - Automatic fallback to scalar implementations
 - Consistency verification across architectures
 
 **Run with**:
+
 ```bash
 cargo test simd
 ```
@@ -149,12 +165,14 @@ cargo test simd
 **Location**: `src/error.rs`
 
 **Coverage**:
+
 - Input validation errors
 - Computation failures
 - Memory allocation issues
 - Platform-specific errors
 
 **Error Recovery Testing**:
+
 ```rust
 // Test automatic input cleaning
 let dirty_input = "abc!@#def$%^";
@@ -240,16 +258,19 @@ cargo tarpaulin --out html --output-dir coverage/
 ## Performance Testing Strategy
 
 ### 1. Micro-benchmarks
+
 - Individual function performance
 - Memory allocation patterns
 - SIMD vs scalar comparisons
 
 ### 2. Integration Benchmarks
+
 - End-to-end pipeline performance
 - Concurrent access patterns
 - Large data handling
 
 ### 3. Regression Testing
+
 - Automated performance monitoring
 - Alerts for significant performance changes
 - Historical performance tracking
@@ -280,17 +301,20 @@ rust/
 ## Test Quality Metrics
 
 ### Coverage Goals
+
 - **Unit Tests**: >95% line coverage
 - **Integration Tests**: All public APIs exercised
 - **Property Tests**: Core invariants verified
 - **Fuzzing**: 24+ hours of continuous fuzzing per release
 
 ### Performance Benchmarks
-- **Regression Threshold**: <5% performance degradation
+
+- **Regression Threshold**: \<5% performance degradation
 - **Memory Usage**: No memory leaks detected
 - **Scaling**: Linear or sub-linear complexity verified
 
 ### Error Handling
+
 - **Error Paths**: All error conditions tested
 - **Recovery**: Graceful degradation verified
 - **Robustness**: No panics on invalid input

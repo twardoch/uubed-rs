@@ -1,6 +1,7 @@
 ---
 this_file: DEPENDENCIES.md
 ---
+
 # Native dependencies
 
 - uubed-core retains Rayon, once_cell, libc, rand/ChaCha/rand_distr and optional bytemuck for its tested encoders.

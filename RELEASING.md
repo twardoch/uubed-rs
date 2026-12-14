@@ -1,6 +1,7 @@
 ---
 this_file: RELEASING.md
 ---
+
 # Releasing uubed-rs
 
 ```bash
@@ -52,7 +53,6 @@ crate is `publish = false`; its wheel and source distribution publish to PyPI as
 `uubed-rs`. The local command builds a CPython 3.12 wheel for the host platform.
 Other platforms/Python versions can build the source distribution with Rust;
 `wheels.yml` also supplies CI wheel artifacts without uploading them to PyPI.
-
 
 ## Private files and standalone clones
 

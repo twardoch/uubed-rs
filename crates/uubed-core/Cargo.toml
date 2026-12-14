@@ -1,6 +1,14 @@
 # this_file: crates/uubed-core/Cargo.toml
 [package]
-include = ["src/**/*.rs", "tests/**/*.rs", "benches/**/*.rs", "examples/**/*.rs", "Cargo.toml", "LICENSE", "README.md"]
+include = [
+  "src/**/*.rs",
+  "tests/**/*.rs",
+  "benches/**/*.rs",
+  "examples/**/*.rs",
+  "Cargo.toml",
+  "LICENSE",
+  "README.md",
+]
 name = "uubed-core"
 version.workspace = true
 rust-version.workspace = true
@@ -16,22 +24,22 @@ crate-type = ["rlib", "staticlib"]
 
 [dependencies]
 # Core dependencies
-rayon = "1.10"        # Parallel processing
-once_cell = "1.20"    # Lazy static initialization
-libc = "0.2"          # C types for FFI
+rayon = "1.10"     # Parallel processing
+once_cell = "1.20" # Lazy static initialization
+libc = "0.2"       # C types for FFI
 
 # For SimHash random projections
 rand = "0.8"
-rand_chacha = "0.3"   # Cryptographically secure RNG
-rand_distr = "0.4"    # Normal distribution
+rand_chacha = "0.3" # Cryptographically secure RNG
+rand_distr = "0.4"  # Normal distribution
 
 # Performance optimizations
 bytemuck = { version = "1.19", optional = true }
 
 [features]
 default = []
-simd = ["bytemuck"]    # Enable SIMD optimizations
-capi = []               # Enable C API compilation
+simd = ["bytemuck"] # Enable SIMD optimizations
+capi = []           # Enable C API compilation
 
 # Profile configuration is inherited from workspace
 
